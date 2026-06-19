@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>乐鱼体育 · 稳定服务与页面说明</title>
+  <style>
+    /* reset & base */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f0f7fa;
+      color: #1e2a3a;
+      line-height: 1.7;
+      padding: 1.5rem .9rem 3rem;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* header / hero */
+    .hero {
+      background: linear-gradient(145deg, #0d7377, #0b5d5f);
+      color: #e6f7f7;
+      border-radius: 24px;
+      padding: 2rem 1.6rem 1.8rem;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 12px 24px rgba(8, 98, 100, 0.18);
+    }
+    .hero h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      margin-bottom: .6rem;
+      line-height: 1.2;
+    }
+    .hero .tagline {
+      font-size: 1rem;
+      opacity: .82;
+      max-width: 85%;
+      border-left: 4px solid #a9e3e6;
+      padding-left: .9rem;
+      margin-top: .6rem;
+    }
+
+    /* cards */
+    .grid-card {
+      background: white;
+      border-radius: 18px;
+      padding: 1.6rem 1.4rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 4px 12px rgba(0, 40, 40, 0.06);
+      border: 1px solid #dceef2;
+      transition: box-shadow .2s;
+    }
+    .grid-card:hover {
+      box-shadow: 0 8px 20px rgba(0, 70, 70, 0.08);
+    }
+    .grid-card h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #0b5f63;
+      margin-bottom: .7rem;
+      border-bottom: 2px solid #b1dfe3;
+      padding-bottom: .35rem;
+      display: inline-block;
+    }
+    .grid-card p {
+      margin-bottom: .85rem;
+      color: #1e303a;
+    }
+    .grid-card p:last-child { margin-bottom: 0; }
+    .highlight {
+      background: #e1f3f5;
+      border-left: 5px solid #0d7377;
+      padding: .7rem 1rem .7rem 1.2rem;
+      border-radius: 0 12px 12px 0;
+      font-size: .95rem;
+      margin: 1rem 0 .4rem;
+    }
+    .highlight strong {
+      color: #06494b;
+    }
+
+    /* 引用块 */
+    .blockquote {
+      background: #eaf6f8;
+      padding: 1.2rem 1.4rem;
+      border-radius: 16px;
+      position: relative;
+      font-style: normal;
+      margin-bottom: 1.6rem;
+      border: 1px solid #c5e3e7;
+    }
+    .blockquote::before {
+      content: "❝";
+      font-size: 2.2rem;
+      color: #0d7377;
+      position: absolute;
+      left: 12px;
+      top: -2px;
+      opacity: .25;
+    }
+    .blockquote p {
+      margin-left: 1.8rem;
+      font-weight: 400;
+      color: #0e3a3d;
+    }
+
+    /* 场景列表 */
+    .scene-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem .9rem;
+      margin: .9rem 0 .2rem;
+    }
+    .scene-items span {
+      background: #d9edf0;
+      padding: .25rem .9rem;
+      border-radius: 30px;
+      font-size: .9rem;
+      color: #085456;
+      border: 1px solid #b2d9dd;
+    }
+
+    /* 访问句 / 链接行 */
+    .access-line {
+      margin: 1.6rem 0 .8rem;
+      padding: 1rem 1.2rem;
+      background: #ffffffd0;
+      backdrop-filter: blur(2px);
+      border-radius: 40px;
+      border: 1px solid #bfdfe3;
+      text-align: center;
+      font-size: 1.05rem;
+      box-shadow: 0 2px 8px rgba(0,60,60,0.04);
+    }
+    .access-line a {
+      color: #0c6d71;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+      transition: border .15s;
+    }
+    .access-line a:hover {
+      border-bottom-color: #0c6d71;
+    }
+
+    /* faq 摘要 */
+    .faq-mini {
+      background: white;
+      border-radius: 18px;
+      padding: 1.2rem 1.5rem;
+      margin: 1.8rem 0 0;
+      border: 1px solid #cfe2e6;
+    }
+    .faq-mini h3 {
+      font-size: 1.1rem;
+      color: #0b5f63;
+      margin-bottom: .4rem;
+      font-weight: 500;
+    }
+    .faq-mini p {
+      color: #2d424a;
+      font-size: .95rem;
+      margin-bottom: 1rem;
+    }
+    .faq-mini p:last-child { margin-bottom: 0; }
+
+    /* 移动端微调 */
+    @media (max-width: 480px) {
+      body { padding: .9rem .6rem 2rem; }
+      .hero { padding: 1.5rem 1.2rem; }
+      .hero h1 { font-size: 1.6rem; }
+      .grid-card { padding: 1.3rem 1rem; }
+      .blockquote p { margin-left: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- hero -->
+  <div class="hero">
+    <h1>乐鱼体育 · 服务概述</h1>
+    <div class="tagline">稳定接入与页面说明文档</div>
+  </div>
+
+  <!-- 文章标题 / 导语 -->
+  <div class="grid-card" style="padding-bottom: 1.2rem;">
+    <h2>关于访问入口与可用性</h2>
+    <p>作为体育信息服务的一环，<strong>乐鱼体育</strong> 面向用户提供结构化的赛事内容与平台引导。本文从稳定入口和页面功能说明的角度，梳理实际使用中应关注的要点。</p>
+    <p>无论是移动端还是桌面环境，保持访问路径的可靠性是基础体验的前提。下面分段落说明几个关键侧面。</p>
+  </div>
+
+  <!-- 多段正文 1: 入口稳定性 -->
+  <div class="grid-card">
+    <h2>入口稳定性与域名</h2>
+    <p>平台长期维护的主域名 <code>zhwap-leyu.com.cn</code> 承担核心访问流量，DNS 解析及 CDN 部署均经过优化，日常可用性维持在较高水准。</p>
+    <p>用户可通过浏览器直接输入当前域名进入服务页面。若遇到极少数网络环境下的解析延迟，可尝试刷新或切换网络运营商。</p>
+    <div class="highlight">
+      <strong>提示：</strong> 建议将 <a href="https://zhwap-leyu.com.cn" style="color:#06494b;font-weight:600;text-decoration:underline;">乐鱼体育</a> 添加至浏览器书签，以便快速定位，减少输入错误。
+    </div>
+  </div>
+
+  <!-- 多段正文 2: 页面结构说明 -->
+  <div class="grid-card">
+    <h2>页面功能与导航逻辑</h2>
+    <p>首页采用卡片式布局区分不同模块：赛事预览、体育类别索引、以及个人中心入口。顶部导航栏固定，提供核心分类跳转。</p>
+    <p>内容区域根据屏幕宽度自适应，移动端优先显示关键赛事信息，并折叠次要面板。整体交互遵循轻量化原则，多数操作可在两至三次点击内完成。</p>
+    <p>所有页面均包含返回首页的链接，面包屑导航辅助深度浏览时的位置感知。</p>
+  </div>
+
+  <!-- 引用提示 风格引用 -->
+  <div class="blockquote">
+    <p>一般来说，一个清晰且稳定的入口能减少试错成本。乐鱼体育在域名解析与页面冗余设计上做了准备，确保用户能快速触达目标内容。</p>
+  </div>
+
+  <!-- 多段正文 3: 适用场景 -->
+  <div class="grid-card">
+    <h2>典型使用场景</h2>
+    <p>日常关注篮球、足球等主流赛事的用户，可借助首页「进行中」板块概览实时比分与赛程。偏好深度数据的用户，可进入单项体育专区查看统计列表。</p>
+    <p>以下为常见的几种使用模式：</p>
+    <div class="scene-items">
+      <span>快速比分查询</span>
+      <span>赛程日历浏览</span>
+      <span>联赛积分面板</span>
+      <span>收藏球队动态</span>
+    </div>
+    <p style="margin-top: .7rem;">页面不预设用户类型，但针对高频操作做了路径简化，例如从首页直达具体联赛。</p>
+  </div>
+
+  <!-- 访问句 (自然嵌入链接) -->
+  <div class="access-line">
+    若想直接体验上述功能，可通过 <a href="https://zhwap-leyu.com.cn">乐鱼体育</a> 主域名进入服务页面。
+  </div>
+
+  <!-- FAQ 摘要 -->
+  <div class="faq-mini">
+    <h3>常见疑问 · 摘要</h3>
+    <p><strong>Q：</strong> 页面加载异常或白屏怎么办？<br>
+    <strong>A：</strong> 首先确认网络连接正常，其次尝试清除浏览器缓存或使用无痕模式。平台支持 TLS 1.2 及以上协议，旧版浏览器可能导致资源加载失败。</p>
+    <p><strong>Q：</strong> 移动端字体/布局错乱？<br>
+    <strong>A：</strong> 推荐使用系统自带浏览器或最新版 Chrome/Safari。页面宽度适配 320px 以上屏幕，若出现偏移可缩小/放大页面重置视口。</p>
+    <p><strong>Q：</strong> 内容更新频率如何？<br>
+    <strong>A：</strong> 赛事数据保持实时同步，静态页面随版本迭代更新。具体刷新周期视赛事密度而定。</p>
+  </div>
+
+  <!-- 尾部 简短 -->
+  <div style="margin-top: 2rem; text-align: center; font-size: .8rem; color: #728f93; border-top: 1px solid #cfe2e6; padding-top: 1.2rem;">
+    乐鱼体育 · 页面说明 v1.0
+  </div>
+
+</div>
+</body>
+</html>
