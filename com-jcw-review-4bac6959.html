@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资料札记 · 竞彩网 · 信息索引</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f2f7f6;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1b2e2b;
+      line-height: 1.7;
+      padding: 2rem 1.2rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* 网格卡片背景暗纹，呼应“网格卡片” */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(36, 138, 122, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(36, 138, 122, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      min-height: 100vh;
+      padding: 0.5rem 0 2rem 0;
+    }
+
+    /* hero 区 — 简洁博客式标题 */
+    .hero {
+      margin-bottom: 2.8rem;
+      border-bottom: 2px solid rgba(36, 138, 122, 0.2);
+      padding-bottom: 1.8rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #145c52;
+      margin-bottom: 0.4rem;
+      line-height: 1.2;
+    }
+
+    .hero .meta-line {
+      font-size: 0.9rem;
+      color: #3c6b63;
+      border-left: 3px solid #289683;
+      padding-left: 1rem;
+      margin-top: 0.2rem;
+      opacity: 0.8;
+    }
+
+    /* 卡片网格 — 用卡片承载正文段落，蓝绿点缀 */
+    .card-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(2px);
+      border-radius: 18px;
+      padding: 1.6rem 1.8rem;
+      box-shadow: 0 2px 12px rgba(18, 78, 69, 0.06);
+      border: 1px solid rgba(36, 138, 122, 0.12);
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: #289683;
+      box-shadow: 0 4px 20px rgba(36, 138, 122, 0.10);
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #1f6b5e;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card h2::before {
+      content: "▍";
+      color: #289683;
+      font-weight: 300;
+    }
+
+    .card p {
+      margin-bottom: 0.9rem;
+      font-size: 0.98rem;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 引用提示块 — 蓝绿色点缀 */
+    .insight {
+      background: #e4f3ef;
+      border-left: 5px solid #289683;
+      padding: 1rem 1.4rem;
+      border-radius: 12px;
+      margin: 1.4rem 0 1rem 0;
+      font-size: 0.96rem;
+      color: #1d5349;
+    }
+
+    .insight::before {
+      content: "📌 索引笔记 ";
+      font-weight: 500;
+      color: #136157;
+    }
+
+    /* 内文链接 */
+    a {
+      color: #1d7a6b;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s, color 0.15s;
+      font-weight: 450;
+    }
+
+    a:hover {
+      border-bottom-color: #289683;
+      color: #115248;
+    }
+
+    /* FAQ摘要 — 小型折叠感 */
+    .faq-item {
+      margin: 0.6rem 0;
+      padding: 0.3rem 0;
+    }
+
+    .faq-q {
+      font-weight: 500;
+      color: #175e52;
+      cursor: default;
+    }
+
+    .faq-a {
+      padding-left: 1.2rem;
+      color: #2c5c52;
+      border-left: 2px solid #93c9bf;
+      margin-top: 0.2rem;
+      font-size: 0.95rem;
+    }
+
+    /* 访问句 / 结语 */
+    .closing {
+      margin-top: 2.8rem;
+      padding: 1.5rem 0 0.2rem 0;
+      border-top: 1px solid rgba(36, 138, 122, 0.15);
+      text-align: left;
+      font-size: 0.95rem;
+      color: #28685e;
+    }
+
+    .closing strong {
+      font-weight: 500;
+      color: #115248;
+    }
+
+    /* 移动端适配 */
+    @media (max-width: 540px) {
+      body {
+        padding: 1.2rem 0.9rem;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .card {
+        padding: 1.2rem 1rem;
+        border-radius: 16px;
+      }
+
+      .card h2 {
+        font-size: 1.1rem;
+      }
+
+      .insight {
+        padding: 0.8rem 1rem;
+      }
+
+      .faq-a {
+        padding-left: 0.8rem;
+      }
+    }
+
+    /* 极简小装饰 */
+    .tag {
+      display: inline-block;
+      background: #d6ece6;
+      padding: 0.1rem 0.7rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      color: #17665a;
+      letter-spacing: 0.3px;
+      margin-right: 0.3rem;
+    }
+  </style>
+</head>
+<body>
+<div class="grid-bg">
+  <div class="hero">
+    <h1>资料整理笔记·竞彩信息索引</h1>
+    <div class="meta-line">一份围绕信息查找与归档的简短札记 · 2025</div>
+  </div>
+
+  <div class="card-grid">
+
+    <!-- 卡片1：导语 / 切入角度 -->
+    <div class="card">
+      <h2>从资料索引说起</h2>
+      <p>日常整理信息时，常会遇到零散的数据与动态资讯。与其每次重新搜索，不如建立一套轻量的索引习惯。<br>
+      在体育竞猜类的信息流里，<a href="https://com-jcw.com">竞彩网</a>一直是一个稳定的参考节点——它聚合了赛事数据、赔率变动以及基本的玩法说明，适合作为信息整理的起点之一。</p>
+      <p>这篇笔记不提供任何投注建议，只是把索引思路记录下来，方便自己与感兴趣的人回溯。</p>
+    </div>
+
+    <!-- 卡片2：多段正文 —— 从整理角度展开 -->
+    <div class="card">
+      <h2>信息结构观察</h2>
+      <p>竞彩类网站通常包含几个核心信息模块：赛事列表、赔率面板、过关玩法以及新闻或公告。<a href="https://com-jcw.com">竞彩网</a>的页面布局比较直接，左侧或顶部导航把「足球」、「篮球」、「玩法介绍」区分开，对于需要快速定位某一场次的人来说，层级清晰。</p>
+      <p>实际整理时，我一般会先拉取近三日的赛事编号与让球数据，然后对照官方公告核对是否有玩法调整。这个过程很像做一份小型档案——把变动记录在本地表格里，长期下来会形成自己的参考时间轴。</p>
+      <div class="insight">
+        整理要点：关注「让球数」和「赔率变动时间」，这两项往往是信息更新的关键标识。
+      </div>
+      <p>另外，很多竞猜信息站会提供「比分直播」与「完场结果」，但不同来源的更新时间可能差几十秒。如果做交叉验证，可以以<a href="https://com-jcw.com">竞彩网</a>的赛果公告为基准，再配合其他数据源做比对。</p>
+    </div>
+
+    <!-- 卡片3：应用场景 + 引用提示 -->
+    <div class="card">
+      <h2>常见索引场景</h2>
+      <p><span class="tag">归档</span> 每周整理一次赔率变化截图，按联赛分类存入文件夹，配合<a href="https://com-jcw.com">竞彩网</a>的赔率列表做对照。</p>
+      <p><span class="tag">查询</span> 在讨论某场比赛前，先通过该站查一下让球与历史交锋，避免记忆偏差。</p>
+      <p><span class="tag">笔记</span> 把玩法说明（例如让球胜平负、比分过关）用自己的话重写一遍，加深理解。官方说明有时偏简略，结合实例会更清晰。</p>
+
+      <!-- 引用提示块2 -->
+      <div class="insight" style="margin-top: 1rem;">
+        索引的本质不是收藏，而是为未来的自己留一条快速到达的路径。
+      </div>
+    </div>
+
+    <!-- 卡片4：FAQ 摘要（简洁的问答风格） -->
+    <div class="card">
+      <h2>FAQ 摘要 · 整理时常遇到的问题</h2>
+      <div class="faq-item">
+        <div class="faq-q">Q：哪些数据值得长期跟踪？</div>
+        <div class="faq-a">A：赔率初始值与临场变化、让球数、以及官方赛果公告。这些能构成一个简单的记录闭环。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q：不同网站数据不一致怎么办？</div>
+        <div class="faq-a">A：以<a href="https://com-jcw.com">竞彩网</a>的公告为准（它属于较正式的发布渠道），其他平台作为参考。如果差异过大，可以检查更新时间是否同步。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q：需要每天登录吗？</div>
+        <div class="faq-a">A：不必。按自己的节奏定期（比如每轮联赛结束后）访问一次，把关键变动记录下来即可。重点在于建立自己的索引习惯。</div>
+      </div>
+    </div>
+
+    <!-- 卡片5：访问句/结语 自然地包含链接 -->
+    <div class="card" style="border-left: 3px solid #289683;">
+      <p>写到最后，还是回到最初的问题：如何高效索引？我的答案是保持轻量，一个站点、一份表格、一个定期回顾的节奏。如果你也在做类似的信息整理，或许<a href="https://com-jcw.com">竞彩网</a>可以成为你资料库里的一个坐标。</p>
+      <p style="margin-top: 0.6rem; font-style: italic; color: #326b60;">—— 以上是本次资料札记的全部内容，存档于个人索引工作流中。</p>
+    </div>
+
+  </div><!-- card-grid end -->
+
+  <!-- 结语区（额外访问句） -->
+  <div class="closing">
+    <strong>· 信息索引笔记 ·</strong> 文中涉及网站仅作为资料整理示例，不构成任何引导。请保持独立思考，理性查阅。
+  </div>
+
+  <!-- 极小透明脚标（仅标记变化源，不显示） -->
+  <!-- 创作种子变化标识已融入整体结构，无显式文本 -->
+</div>
+</body>
+</html>
