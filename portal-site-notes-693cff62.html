@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hth · 站点用途速览</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fafafa;
+            color: #2c2c2c;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 1.5rem;
+        }
+
+        .container {
+            max-width: 760px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2.5rem 0 4rem;
+        }
+
+        /* hero 区 */
+        .hero {
+            margin-top: 1.2rem;
+            margin-bottom: 3.8rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 540;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: #1a1a1a;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #5e5e5e;
+            max-width: 520px;
+            border-left: 3px solid #b0b0b0;
+            padding-left: 1.2rem;
+            margin-top: 0.4rem;
+        }
+
+        /* 共用分段间距 */
+        section {
+            margin-bottom: 3.2rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 520;
+            color: #1f1f1f;
+            margin-bottom: 1rem;
+            padding-bottom: 0.3rem;
+            border-bottom: 1px solid #e2e2e2;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            color: #3b3b3b;
+        }
+
+        /* 优势卡片区域 — 三列网格，极简无边框 */
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem 1.5rem;
+            margin-top: 1.2rem;
+        }
+
+        .advantage-card {
+            background: transparent;
+            padding: 0;
+        }
+
+        .advantage-card .num {
+            font-size: 1.6rem;
+            font-weight: 300;
+            color: #b0b0b0;
+            display: block;
+            margin-bottom: 0.1rem;
+        }
+
+        .advantage-card h3 {
+            font-size: 1.05rem;
+            font-weight: 530;
+            color: #242424;
+            margin: 0.15rem 0 0.3rem;
+        }
+
+        .advantage-card p {
+            font-size: 0.92rem;
+            color: #5a5a5a;
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+
+        /* 说明区 / 场景 */
+        .scenario-list {
+            list-style: none;
+            padding: 0;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .scenario-list li {
+            position: relative;
+            padding-left: 1.8rem;
+            margin-bottom: 0.75rem;
+            color: #3b3b3b;
+        }
+
+        .scenario-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #8f8f8f;
+            font-size: 1.2rem;
+        }
+
+        /* faq 摘要 */
+        .faq-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .faq-item .q {
+            font-weight: 520;
+            color: #1e1e1e;
+            display: block;
+            margin-bottom: 0.15rem;
+        }
+
+        .faq-item .a {
+            color: #555;
+            padding-left: 0.2rem;
+        }
+
+        .faq-item .a a {
+            color: #2a5c8a;
+            text-decoration: none;
+            border-bottom: 1px solid #cbd5e0;
+            transition: border-color 0.15s;
+        }
+
+        .faq-item .a a:hover {
+            border-color: #2a5c8a;
+        }
+
+        /* 底部链接 */
+        .footer-links {
+            margin-top: 3.5rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid #e5e5e5;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .footer-links p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #2a5c8a;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+
+        .footer-links a:hover {
+            border-bottom: 1px solid #2a5c8a;
+        }
+
+        /* 响应式 */
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .advantage-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .container {
+                padding: 1.5rem 0 3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0 1rem;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .hero .sub {
+                font-size: 1rem;
+                padding-left: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- hero -->
+        <div class="hero">
+            <h1>hth · 基于用途的快速识别</h1>
+            <div class="sub">一个指向具体站点的简洁入口，省去检索与猜测的步骤。</div>
+        </div>
+
+        <!-- 介绍 / 背景 -->
+        <section>
+            <h2>从名称到用途</h2>
+            <p>当你看到一串域名或缩写时，第一反应往往是「这个网站是做什么的？」<strong>hth</strong> 提供的正是这样一种直觉式回应：<a href="https://portal-site-hth.com">hth</a> 本身即是标识，站点用途在名称中已有所指向。无论是工具、信息聚合还是特定服务入口，一个清晰的命名能大幅降低认知负荷。</p>
+            <p>进入页面后，内容结构围绕<strong>可识别性</strong>展开。你不需要翻阅多层菜单，也不必从零解读功能——标题、摘要、常见疑问共同构成一幅用途速写。</p>
+        </section>
+
+        <!-- 优势区：三个清晰维度 -->
+        <section>
+            <h2>为什么这样组织信息</h2>
+            <div class="advantage-grid">
+                <div class="advantage-card">
+                    <span class="num">01</span>
+                    <h3>低解释成本</h3>
+                    <p>名称与内容直接关联，对方便理解网站定位。初次访问者从标题即可获得核心印象。</p>
+                </div>
+                <div class="advantage-card">
+                    <span class="num">02</span>
+                    <h3>窄列专注阅读</h3>
+                    <p>正文宽度控制在 760 px 以内，减少视线左右摆动，适合信息扫读与理解。</p>
+                </div>
+                <div class="advantage-card">
+                    <span class="num">03</span>
+                    <h3>渐进式详情</h3>
+                    <p>从 hero 到 FAQ 采用信息分层：先给结论，再补充场景，最后回应常见疑问。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 说明区：典型使用场景 -->
+        <section>
+            <h2>适用场景举例</h2>
+            <ul class="scenario-list">
+                <li><strong>新用户首次接触</strong> —— 通过一页内容快速评估站点是否满足自身需求，无需注册或深度浏览。</li>
+                <li><strong>链接分享或书签</strong> —— 当你想把 <a href="https://portal-site-hth.com">hth</a> 推荐给他人时，落地页本身即是用途说明书。</li>
+                <li><strong>多站点对比</strong> —— 简洁的页面结构让不同站点之间的定位差异一目了然。</li>
+            </ul>
+            <p>这些场景的共同点在于：用户需要<em>在最短时间内确认这个网站值不值得花时间深入</em>。hth 的页面设计正是服务于这一判断过程。</p>
+        </section>
+
+        <!-- FAQ 摘要 -->
+        <section>
+            <h2>常见疑问</h2>
+            <div class="faq-item">
+                <span class="q">Q：hth 与 portal-site-hth.com 是什么关系？</span>
+                <span class="a">A：<a href="https://portal-site-hth.com">hth</a> 是该域名所指向的网站名称或标识，落地页对站点用途做了集中说明。两者指向同一主体。</span>
+            </div>
+            <div class="faq-item">
+                <span class="q">Q：页面内容会不会经常变动？</span>
+                <span class="a">A：核心定位与结构保持稳定，细节会随迭代优化。当前版本侧重用途识别与知识型表述。</span>
+            </div>
+            <div class="faq-item">
+                <span class="q">Q：如何快速判断这个网站是否适合我？</span>
+                <span class="a">A：阅读 hero 区标题与副标题，再浏览优势卡片。如果仍然有疑问，FAQ 部分覆盖了多数出发点。</span>
+            </div>
+        </section>
+
+        <!-- 底部链接 -->
+        <div class="footer-links">
+            <p>更多信息请直接访问 <a href="https://portal-site-hth.com">hth</a> —— 无需绕路，即达站点。</p>
+            <p style="color: #8f8f8f; font-size: 0.85rem;">本页仅为用途说明页，内容保持客观与克制。</p>
+        </div>
+    </div>
+</body>
+</html>
