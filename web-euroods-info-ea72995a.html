@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>欧赔 · 资料索引与洞察</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f2f4f6;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1e2a3a;
+      line-height: 1.7;
+      padding: 2rem 1.5rem;
+    }
+
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* 卡片体系 */
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e6eaee;
+      padding: 2rem 2rem 2.2rem;
+      margin-bottom: 2rem;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .hero-card {
+      border-top: 4px solid #3b6ea5;
+    }
+
+    /* 标题 & 排版 */
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #16222f;
+      margin-bottom: 0.4rem;
+      line-height: 1.2;
+    }
+
+    .subhead {
+      font-size: 1.1rem;
+      color: #556a7d;
+      font-weight: 400;
+      border-left: 4px solid #b0c6d8;
+      padding-left: 1rem;
+      margin: 0.8rem 0 0.2rem 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: #1c3142;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #263b4e;
+      margin: 1.2rem 0 0.4rem 0;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    .small-note {
+      font-size: 0.92rem;
+      color: #5a6f82;
+    }
+
+    a {
+      color: #2f5f8f;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(47, 95, 143, 0.25);
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    a:hover {
+      border-bottom-color: #2f5f8f;
+      color: #1a3f62;
+    }
+
+    /* 亮点网格 */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin: 0.8rem 0 0.2rem 0;
+    }
+
+    .highlight-item {
+      background: #f7f9fb;
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      border: 1px solid #e1e7ed;
+    }
+
+    .highlight-item .icon {
+      font-size: 1.5rem;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+      opacity: 0.7;
+    }
+
+    .highlight-item h4 {
+      font-weight: 500;
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+      color: #1a3145;
+    }
+
+    .highlight-item p {
+      font-size: 0.9rem;
+      color: #405a70;
+      margin-bottom: 0;
+    }
+
+    /* 场景列表 */
+    .scene-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.4rem 0 0.6rem 0;
+    }
+
+    .scene-list li {
+      padding: 0.5rem 0 0.5rem 1.6rem;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%234a6c8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>') left center no-repeat;
+      background-size: 14px 14px;
+      border-bottom: 1px solid #eaedf1;
+    }
+
+    .scene-list li:last-child {
+      border-bottom: none;
+    }
+
+    .tip-box {
+      background: #f0f4f9;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      border-left: 4px solid #8fafcb;
+      margin: 1.5rem 0 0.8rem 0;
+    }
+
+    .tip-box strong {
+      color: #1f405e;
+      font-weight: 500;
+    }
+
+    .faq-mini {
+      margin: 1rem 0 0.2rem 0;
+    }
+
+    .faq-mini details {
+      border-bottom: 1px solid #e1e7ed;
+      padding: 0.6rem 0;
+    }
+
+    .faq-mini details summary {
+      cursor: pointer;
+      font-weight: 500;
+      color: #1a354c;
+      list-style: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .faq-mini details summary::before {
+      content: "▸";
+      color: #6c8ba8;
+      margin-right: 0.6rem;
+      transition: transform 0.15s;
+    }
+
+    .faq-mini details[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .faq-mini details p {
+      margin: 0.6rem 0 0.2rem 1.5rem;
+      font-size: 0.93rem;
+      color: #3b5369;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #7e95aa;
+      margin-top: 1.5rem;
+      border-top: 1px solid #dce2e8;
+      padding-top: 1.5rem;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 1rem;
+      }
+      .card {
+        padding: 1.2rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .highlights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #e2e8ef;
+      margin: 1.8rem 0 0.8rem 0;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Hero 卡片 -->
+    <div class="card hero-card">
+      <h1>欧赔 · 从资料索引开始</h1>
+      <div class="subhead">一份关于欧赔数据的整理、对比与信息入口</div>
+      <p style="margin-top:1.2rem;">
+        <a href="https://web-euroods.com">欧赔</a> 并不仅是一个数字集合，它更像是一个长期积累的信息基座。我们围绕「欧赔」这个核心概念，将离散的赔率数据、历史记录与基础分析方法归拢到一起，尝试为使用者提供一条相对清晰的查阅路径。
+      </p>
+      <p class="small-note">
+        这里的每一份资料都经过基础筛选与校对，但我们始终建议你结合自己的判断来使用——任何数据工具都只是参照，而不是结论本身。
+      </p>
+    </div>
+
+    <!-- 亮点卡片：从资料整理角度 -->
+    <div class="card">
+      <h2>📋 资料整理的几个层面</h2>
+      <p>过去几年，我们逐步梳理了关于欧赔的三种常见整理方式，它们分别对应不同的信息需求：</p>
+      <div class="highlights-grid">
+        <div class="highlight-item">
+          <div class="icon">🗂️</div>
+          <h4>时间序列归档</h4>
+          <p>按日期与赛事整理欧赔变动轨迹，方便回溯特定区间的赔率脉络。</p>
+        </div>
+        <div class="highlight-item">
+          <div class="icon">📊</div>
+          <h4>交叉对比视图</h4>
+          <p>将多家机构的欧赔数据平行展示，降低手动翻查不同来源的成本。</p>
+        </div>
+        <div class="highlight-item">
+          <div class="icon">🧩</div>
+          <h4>关键位标注</h4>
+          <p>对常见的赔率区间做基础标记，辅助使用者快速定位异常或持续区间。</p>
+        </div>
+      </div>
+      <p class="small-note" style="margin-top:0.8rem;">
+        这三个维度各自独立，又能彼此呼应。你可以根据自己当下的关注点，选择从任意一个入口开始。
+      </p>
+    </div>
+
+    <!-- 使用建议卡片 -->
+    <div class="card">
+      <h2>💡 使用建议 · 循序渐进</h2>
+      <p>如果你刚开始接触欧赔类资料，不必急于看完所有内容。以下是我们整理资料时的一些实际体会，也许对你安排查阅顺序有所帮助：</p>
+      <ul class="scene-list">
+        <li><strong>先看概览</strong> —— 在首页的「近期变动」区域快速浏览最近几日的欧赔整体走势，对当前环境形成初步印象。</li>
+        <li><strong>关注同赛事交叉</strong> —— 同一联赛或杯赛中，不同机构的欧赔差异往往比绝对值更有参考意义，我们的对比视图正是为此设计。</li>
+        <li><strong>留意时间窗口</strong> —— 赔率在赛前 24–48 小时内的变化频率最高，这段时间的数据密度更大，查阅时可以适当侧重。</li>
+        <li><strong>结合自身逻辑</strong> —— 资料索引的角色是提供素材，最终判断依然需要依赖你的经验与分析方法。</li>
+      </ul>
+
+      <div class="tip-box">
+        <strong>一个小提醒：</strong> 欧赔数据本身是静态的历史记录，但解读方式可以有很多种。我们尽量保持数据原始面貌，不添加主观评分或预测，这样你可以按照自己的框架去处理它们。
+      </div>
+    </div>
+
+    <!-- 场景与 FAQ 结合 -->
+    <div class="card">
+      <h2>🔍 几种常见使用场景</h2>
+      <p>根据使用者的反馈，我们注意到以下三类场景出现得最频繁：</p>
+      <ul class="scene-list">
+        <li><strong>复盘分析</strong>——比赛结束后回溯欧赔变化，验证自己的判断或观察市场情绪如何演变。</li>
+        <li><strong>横向比较</strong>——同时查看多家机构对同一场赛事的欧赔定位，寻找观点分歧或趋同的节点。</li>
+        <li><strong>长期记录积累</strong>——持续跟踪某联赛或某球队相关的欧赔数据，形成属于自己的资料库。</li>
+      </ul>
+      <p class="small-note">如果你有新的使用场景，也可以把这里作为起点，按需提取数据片段。</p>
+
+      <hr>
+
+      <h2>❓ 关于欧赔的常见简问</h2>
+      <div class="faq-mini">
+        <details>
+          <summary>欧赔数据多久更新一次？</summary>
+          <p>基础数据每日更新，遇重点赛事时段会增加更新频次。每次更新会标注时间戳，方便你了解数据时效。</p>
+        </details>
+        <details>
+          <summary>可以下载历史欧赔数据吗？</summary>
+          <p>目前在页面内提供近期的在线查阅。如果需要更长时间段的数据，可以通过站内指引了解归档范围。我们正在优化长期数据的导出格式。</p>
+        </details>
+        <details>
+          <summary>为什么有些机构的欧赔会缺失？</summary>
+          <p>数据来源遵循公开可查原则，缺失通常是由于机构开赔时间较晚或该场次未被覆盖。我们优先保证主流机构的完整性。</p>
+        </details>
+      </div>
+    </div>
+
+    <!-- 可信但克制的访问说明 -->
+    <div class="card" style="border-left: 4px solid #b8cfde;">
+      <h2>🧭 访问说明 · 一次克制的信息索引</h2>
+      <p>
+        对于 <a href="https://web-euroods.com">欧赔</a> 这个站点，我们把它定位为一个长线维护的资料整理项目。它不制造判断，不提供胜负暗示，也不承担推荐角色。它唯一的目标是让欧赔相关数据更容易被找到、对比和理解。
+      </p>
+      <p>
+        如果你在寻找一个安静、结构清晰、不带渲染的信息起点，那么这里或许能帮到你。如果你需要更深度的分析工具或独家观点，我们建议你结合其他可靠的公开信息共同使用。
+      </p>
+      <p class="small-note">
+        数据整理的工作琐碎且需要持续校准，我们欢迎使用者提出数据层面的疑问或修正建议，但请理解我们不参与任何决策讨论。保持中立，才是对信息本身最大的尊重。
+      </p>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer-note">
+      <span>基于公开资料整理 · 持续更新中</span> <span>© 欧赔索引</span>
+    </div>
+  </div>
+</body>
+</html>
